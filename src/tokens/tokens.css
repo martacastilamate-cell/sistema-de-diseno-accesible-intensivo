@@ -1,0 +1,63 @@
+/*
+ * Tokens del sistema de diseño Arte Norte.
+ * Fuente de verdad: Figma (colecciones Paleta, Roles y Medidas).
+ * Regla de nombres: la barra "/" pasa a guion "-" y se añade "--" delante.
+ *   color/action  →  --color-action
+ * Los componentes usan siempre un rol (Roles), nunca un color de la Paleta.
+ */
+
+:root {
+  /* ── Paleta (Figma · colección «Paleta») ─────────────────────────── */
+  --blanco: #ffffff;
+  --crema-100: #f6f0e2;
+  --gris-400: #8c8c8c;
+  --gris-600: #595959;
+  --tinta-900: #161616;
+  --teja-500: #c8553d;
+  --teja-700: #a63d2a;
+  --rojo-700: #b42318;
+  --rojo-100: #fdecea;
+  --verde-700: #1e6b3a;
+  --verde-100: #e6f2ea;
+
+  /* ── Roles (Figma · colección «Roles», modo «Claro») ─────────────── */
+  --color-background-page: var(--blanco);
+  --color-background-card: var(--crema-100);
+  --color-background-error: var(--rojo-100);
+  --color-background-success: var(--verde-100);
+  --color-text-primary: var(--tinta-900);
+  --color-text-secondary: var(--gris-600);
+  --color-text-tertiary: var(--gris-400);
+  --color-action: var(--tinta-900);
+  --color-on-action: var(--blanco);
+  --color-brand: var(--teja-700);
+  --color-focus: var(--teja-700);
+  --color-border: var(--gris-600);
+  --color-error: var(--rojo-700);
+  --color-success: var(--verde-700);
+
+  /* ── Medidas (Figma · colección «Medidas») ───────────────────────── */
+  --space-1: 0.25rem; /* 4 px */
+  --space-2: 0.5rem; /* 8 px */
+  --space-3: 1rem; /* 16 px */
+  --space-4: 1.5rem; /* 24 px */
+  --space-5: 2rem; /* 32 px */
+  --space-6: 3rem; /* 48 px */
+  --space-7: 4rem; /* 64 px */
+  --space-8: 6rem; /* 96 px */
+
+  --radius-control: 6px;
+  --radius-card: 12px;
+
+  --focus-width: 3px;
+  --focus-offset: 2px;
+  --target-min: 44px;
+  --border-width: 2px;
+  --opacity-disabled: 40%;
+
+  --font-size-small: 0.875rem; /* 14 px */
+  --font-size-body: 1rem; /* 16 px */
+  --font-size-heading-2: 1.5rem; /* 24 px */
+  --font-size-heading-1: 2.25rem; /* 36 px */
+  --font-size-display: 4.5rem; /* 72 px */
+}
