@@ -1,0 +1,148 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as Stories from './SearchField.stories';
+import { TablaMedidas } from '../Button/ButtonDocs';
+
+<Meta title="Componentes/Search/Field/Documentación" />
+
+# Search/Field
+
+Campo del buscador de hoteles: etiqueta visible, campo de texto y botón de icono. El destino es un combobox con lista de sugerencias; los campos de fecha usan el mismo componente sin lista y con otro icono.
+
+**Cuándo usarlo:** para pedir un texto dentro del buscador, sobre el panel oscuro (`--search-panel-bg`). **Cuándo no:** para elegir entre pocas opciones fijas (usa un grupo de radios o un `<select>`), ni como campo suelto sobre fondo claro: la etiqueta es blanca.
+
+<Canvas of={Stories.TodasLasVariantes} />
+
+## Anatomía
+
+1. **Etiqueta** (propiedad `Etiqueta`): siempre visible, ligada con `<label for>`. Es el nombre accesible. Con `Obligatorio` añade «(obligatorio)».
+2. **Campo de texto**: `<input type="text">`. Muestra el `Valor` o, si está vacío, el `Placeholder`.
+3. **Botón de icono** (propiedad `Icono`): 48 × 48 px, con nombre propio (`EtiquetaDelBoton`).
+4. **Mensaje de error** (propiedad `Mensaje de error`): icono y texto, solo con `Estado="Error"`.
+5. **Lista de sugerencias**: solo con `Sugerencias`. No está dibujada en Figma: el estilo es provisional y usa tokens del campo.
+
+## Variantes
+
+Los nombres de las propiedades son los de Figma: `Estado`, `Etiqueta`, `Valor`, `Icono` y `Mensaje de error`.
+
+| Propiedad (Figma) | En código | Nota |
+|---|---|---|
+| `Estado` = Reposo, Hover, Foco, Con valor, Error, Deshabilitado | `Estado` = Reposo, Error, Deshabilitado | Hover y Foco los da el navegador; «Con valor» sale de que `Valor` no esté vacío |
+| `Etiqueta` | `Etiqueta` | |
+| `Valor` | `Valor` | En Figma, en Reposo, Hover y Foco el `Valor` es el texto de ejemplo. En código ese texto es `Placeholder` |
+| `Icono` | `Icono` | Por defecto, Icono/Lupa |
+| `Mensaje de error` | `Mensaje de error` | |
+
+Propiedades añadidas (no existen en Figma, hacen falta para el código): `Placeholder`, `EtiquetaDelBoton`, `Sugerencias`, `Obligatorio`, `onValorChange` y `onBotonClick`.
+
+## Estados
+
+| Estado (Figma) | Cómo se consigue | Cómo se distingue sin depender del color |
+|---|---|---|
+| Reposo | Por defecto | — |
+| Hover | `:hover` real | Cambia el borde y el fondo del botón |
+| Foco | `:focus-visible` real | Borde de 2 px y halo blanco de 3 px |
+| Con valor | `Valor` no vacío | El texto pasa de gris a oscuro |
+| Error | `Estado="Error"` → `aria-invalid="true"` y `aria-describedby` | Borde de 2 px y mensaje con icono |
+| Deshabilitado | `Estado="Deshabilitado"` → `aria-disabled="true"` y `readOnly` | Fondo gris, botón gris y cursor `not-allowed` |
+
+Hover y Foco no son props. Las historias los comprueban con `play` (ratón y teclado reales).
+
+## Medidas y tokens
+
+<TablaMedidas
+  filas={[
+    { propiedad: 'Etiqueta', figma: 'search-label', css: '--search-label' },
+    { propiedad: 'Fondo del panel', figma: 'search-panel-bg', css: '--search-panel-bg' },
+    { propiedad: 'Fondo del campo', figma: 'field-bg', css: '--field-bg' },
+    { propiedad: 'Texto del campo', figma: 'field-text', css: '--field-text' },
+    { propiedad: 'Placeholder', figma: 'field-placeholder', css: '--field-placeholder' },
+    { propiedad: 'Borde', figma: 'field-border', css: '--field-border' },
+    { propiedad: 'Borde en hover', figma: 'field-border-hover', css: '--field-border-hover' },
+    { propiedad: 'Borde en error', figma: 'field-error-border', css: '--field-error-border' },
+    { propiedad: 'Fondo del error', figma: 'field-error-bg', css: '--field-error-bg' },
+    { propiedad: 'Texto del error', figma: 'field-error-text', css: '--field-error-text' },
+    { propiedad: 'Fondo deshabilitado', figma: 'field-disabled-bg', css: '--field-disabled-bg' },
+    { propiedad: 'Texto deshabilitado', figma: 'field-disabled-text', css: '--field-disabled-text' },
+    { propiedad: 'Botón de icono', figma: 'button-primary-bg', css: '--button-primary-bg' },
+    { propiedad: 'Botón de icono en hover', figma: 'button-primary-bg-hover', css: '--button-primary-bg-hover' },
+    { propiedad: 'Botón de icono deshabilitado', figma: 'button-disabled-bg', css: '--button-disabled-bg' },
+    { propiedad: 'Borde de foco', figma: 'focus-ring', css: '--focus-ring' },
+    { propiedad: 'Halo de foco', figma: 'focus-halo', css: '--focus-halo' },
+    { propiedad: 'Grosor del halo', figma: 'focus-width', css: '--focus-width' },
+    { propiedad: 'Borde en Reposo (derivado)', figma: 'sin variable', css: '--field-border-width' },
+    { propiedad: 'Borde en Foco y Error', figma: 'border-width', css: '--border-width' },
+    { propiedad: 'Texto del campo (derivado)', figma: 'sin variable', css: '--field-font-size' },
+    { propiedad: 'Relleno lateral del error (derivado)', figma: 'sin variable', css: '--field-error-padding-x' },
+    { propiedad: 'Alto del campo y lado del botón', figma: 'button-height-medium', css: '--button-height-medium' },
+    { propiedad: 'Radio', figma: 'radius-sm', css: '--radius-sm' },
+    { propiedad: 'Separación etiqueta y campo', figma: 'space/2', css: '--space-2' },
+    { propiedad: 'Relleno izquierdo del campo', figma: 'space/3', css: '--space-3' },
+    { propiedad: 'Lado del icono', figma: 'space/4', css: '--space-4' },
+  ]}
+/>
+
+**Pendientes con diseño:** los tokens se han copiado con el nombre de Figma y aún no pertenecen a las colecciones Paleta, Roles y Medidas de Arte Norte. Los tres marcados «derivado» no tienen variable en Figma. La fuente Lato (y su peso Medium) no está cargada en Storybook: el campo hereda la fuente. La lista de sugerencias no está diseñada en Figma.
+
+## Contraste
+
+Calculado con la fórmula de WCAG 2.2 sobre los valores reales de los tokens:
+
+| Pareja | Ratio | Criterio |
+|---|---|---|
+| Etiqueta · `--search-label` sobre `--search-panel-bg` | 8,86:1 ✓ AA | 1.4.3 (mín. 4,5:1) |
+| Texto · `--field-text` sobre `--field-bg` | 17,40:1 ✓ AA | 1.4.3 |
+| Placeholder · `--field-placeholder` sobre `--field-bg` | 5,33:1 ✓ AA | 1.4.3 |
+| Icono del botón · `--button-primary-text` sobre `--button-primary-bg` | 6,67:1 ✓ AA | 1.4.11 (mín. 3:1) |
+| Icono del botón en hover · sobre `--button-primary-bg-hover` | 8,80:1 ✓ AA | 1.4.11 |
+| Mensaje de error · `--field-error-text` sobre `--field-error-bg` | 7,97:1 ✓ AA | 1.4.3 |
+| Texto deshabilitado · `--field-disabled-text` sobre `--field-disabled-bg` | 5,31:1 ✓ AA | 1.4.3 (exento, pero cumple) |
+| Icono deshabilitado · blanco sobre `--button-disabled-bg` | 4,54:1 ✓ AA | 1.4.11 (exento, pero cumple) |
+| Borde · `--field-border` sobre `--field-bg` | 4,54:1 ✓ AA | 1.4.11 (mín. 3:1) |
+| Borde de error · `--field-error-border` sobre `--field-bg` | 6,54:1 ✓ AA | 1.4.11 |
+| Borde de foco · `--focus-ring` sobre `--field-bg` | 18,88:1 ✓ AA | 1.4.11 |
+| Halo de foco · `--focus-halo` sobre `--search-panel-bg` | 8,86:1 ✓ AA | 1.4.11 |
+| Campo sobre el panel · `--field-bg` sobre `--search-panel-bg` | 8,86:1 ✓ AA | 1.4.11 (el límite del campo lo marca el relleno blanco) |
+| Opción activa de la lista · `--button-primary-text` sobre `--button-primary-bg` | 6,67:1 ✓ AA | 1.4.3 |
+
+## Uso
+
+### Haz
+- Mantén la etiqueta visible encima del campo y usa el placeholder solo como ejemplo de formato.
+- Que el nombre accesible coincida con la etiqueta (2.5.3). Dale al botón de icono un nombre propio y específico («Buscar destino», «Abrir calendario de entrada»).
+- Explica el error y cómo corregirlo: «Escribe un destino de la lista.» (3.3.1, 3.3.3).
+
+### No hagas
+- No uses solo el placeholder como etiqueta ni un gris claro sobre blanco: desaparece al escribir y no cumple 1.3.1, 3.3.2 ni 1.4.3.
+- No señales el error solo con el borde rojo: lleva icono y texto (1.4.1).
+- No quites el borde de foco (2.4.7).
+
+## Accesibilidad
+
+- **Patrón APG:** [Combobox](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/), variante «list autocomplete with manual selection» ([ejemplo](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/examples/combobox-autocomplete-list/)). Consultado el 16/12/2026. Sin `Sugerencias` no hay patrón combobox: es un campo de texto nativo.
+- **Elemento y ARIA:** `<label for>` + `<input type="text">` con `role="combobox"`, `aria-autocomplete="list"`, `aria-controls` (la lista), `aria-expanded` (cambia al abrir y cerrar) y `aria-activedescendant` (la opción activa). La lista es `role="listbox"` con `aria-label`; la opción activa lleva `aria-selected="true"`. Error: `aria-invalid="true"` y `aria-describedby` al mensaje (`role="alert"`). Obligatorio: `aria-required="true"`. Deshabilitado: `aria-disabled="true"` y `readOnly`. Una región `role="status"` anuncia cuántas sugerencias hay (4.1.3).
+- **Nombre accesible:** la etiqueta visible. El botón de icono tiene su propio `aria-label`.
+- **Foco:** un único tab stop, el campo. El foco DOM no sale del campo: la opción activa se marca con `aria-activedescendant`. Al elegir o cerrar, el foco sigue en el campo. El botón de icono (`tabindex="-1"`) y la lista no están en el orden de Tab, como en el ejemplo de la APG. No hay trampas de foco.
+
+| Tecla | Dónde | Acción |
+|---|---|---|
+| Tab / Mayús+Tab | Campo | Entra y sale del campo; salta el botón de icono |
+| ↓ | Campo | Abre la lista y activa la primera opción. Con la lista abierta, avanza y da la vuelta al llegar a la última |
+| ↑ | Campo | Abre la lista y activa la última opción. Con la lista abierta, retrocede y da la vuelta |
+| Alt + ↓ | Campo | Abre la lista sin activar ninguna opción |
+| Alt + ↑ | Campo | Cierra la lista |
+| Intro | Con una opción activa | La pone en el campo y cierra la lista |
+| Intro | Lista abierta sin opción activa | Cierra la lista |
+| Intro | Lista cerrada | Envía el formulario |
+| Esc | Lista abierta | Cierra la lista; el foco sigue en el campo. Con la lista cerrada no hace nada |
+| ← → Inicio Fin | Lista abierta | El foco visual vuelve al campo y el cursor se mueve; la lista sigue abierta |
+| Caracteres, Retroceso, Supr | Campo | Escriben o borran, abren la lista y filtran las sugerencias (sin distinguir acentos) |
+
+La APG deja opcional «Esc con la lista cerrada limpia el campo»; no se implementa para no borrar lo escrito por accidente.
+
+**Criterios WCAG 2.2 AA:** 1.3.1, 1.4.1, 1.4.3, 1.4.11, 2.1.1, 2.1.2, 2.4.7, 2.4.11, 2.5.3, 2.5.8 (campo y botón de 48 px), 3.3.1, 3.3.2, 3.3.3, 4.1.2, 4.1.3.
+
+**Límites:** axe y las pruebas de teclado no sustituyen una revisión con lector de pantalla (VoiceOver, NVDA), con zoom al 400 % ni en modo de alto contraste. Con `aria-disabled` y `readOnly` el campo sigue en el orden de Tab y los lectores lo leen como atenuado, no siempre como «deshabilitado».
+
+## API
+
+<Controls of={Stories.Reposo} />
