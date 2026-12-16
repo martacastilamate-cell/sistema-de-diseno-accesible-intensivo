@@ -81,3 +81,39 @@
   --radius-md: 8px;
   --size-day: 44px;
 }
+
+:root {
+  /* ── Botón (Figma · archivo «Claque Tours – Calendario accesible», página «Botón») ──
+   * Tokens copiados con el mismo nombre que en Figma (los de las variables) o derivados
+   * de las medidas del componente (alturas, paddings, tamaños y anillo de foco).
+   * Aún no pertenecen a las colecciones Paleta/Roles/Medidas de Arte Norte: pendiente decidir su sitio. */
+  --button-primary-bg: #0b5cad;
+  --button-primary-bg-hover: #084a8f;
+  --button-primary-text: #ffffff;
+  --button-secondary-bg: #ffffff;
+  --button-secondary-bg-hover: #e8f1fb;
+  --button-secondary-border: #0b5cad;
+  --button-secondary-text: #0b5cad;
+  --field-border: #767676;
+  --field-disabled-bg: #e0e0e0;
+  --field-disabled-text: #595959;
+  --focus-ring: #111111;
+  --focus-halo: #ffffff;
+
+  --focus-ring-width: 2px;
+  --focus-halo-width: 2px;
+
+  --button-height-small: 44px;
+  --button-height-medium: 48px;
+  --button-height-large: 56px;
+  --button-padding-x-small: 20px;
+  --button-padding-x-medium: 28px;
+  --button-padding-x-large: 36px;
+  --button-min-width: 88px;
+  --button-font-size-small: 1rem; /* 16 px */
+  --button-font-size-medium: 1.125rem; /* 18 px */
+  --button-font-size-large: 1.25rem; /* 20 px */
+  --button-icon-size: 20px;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+}

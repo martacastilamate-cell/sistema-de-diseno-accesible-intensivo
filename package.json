@@ -8,6 +8,7 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
+    "test": "vitest run --project=storybook",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build"
   },
@@ -16,17 +17,22 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@storybook/addon-a11y": "^11.0.7",
+    "@storybook/addon-docs": "^11.0.7",
+    "@storybook/addon-vitest": "^11.0.7",
+    "@storybook/react-vite": "^11.0.7",
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
+    "@vitest/browser": "^4.1.12",
+    "@vitest/browser-playwright": "^4.1.12",
     "oxlint": "^1.94.0",
-    "typescript": "~7.0.2",
-    "vite": "^8.4.0",
+    "playwright": "^1.66.0",
     "react-docgen": "^8.0.2",
-    "storybook": "^11.0.3",
-    "@storybook/react-vite": "^11.0.3",
-    "@storybook/addon-a11y": "^11.0.3",
-    "@storybook/addon-docs": "^11.0.3"
+    "storybook": "^11.0.7",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.0",
+    "vitest": "^4.1.12"
   }
 }

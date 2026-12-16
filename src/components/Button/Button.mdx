@@ -1,0 +1,140 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as Stories from './Button.stories';
+import { TablaMedidas } from './ButtonDocs';
+
+<Meta title="Componentes/Button/Documentación" />
+
+# Button
+
+Botón para lanzar una acción: buscar, enviar, confirmar. Es un `<button>` nativo, con teclado y lector de pantalla.
+
+**Cuándo usarlo:** para una acción en la misma página (enviar un formulario, abrir un diálogo, buscar). **Cuándo no:** para ir a otra página; eso es un enlace (`<a>`), que no forma parte de este componente. Tampoco para alternar un estado (toggle): necesita `aria-pressed` y sería otro componente.
+
+<Canvas of={Stories.TodasLasVariantes} />
+
+## Anatomía
+
+1. **Contenedor**: `<button>` con fondo y, en Secundario y Deshabilitado, borde de `--border-width`.
+2. **Indicador de carga** (solo en Cargando): spinner de 20 px, decorativo.
+3. **Texto** (propiedad `Texto`): es el nombre accesible. En Cargando pasa a «Cargando…».
+4. **Anillo de foco**: aro oscuro de 2 px separado del botón por un halo blanco de 2 px, visible con el teclado.
+
+## Variantes
+
+En código los nombres de las propiedades son los de Figma: `Jerarquía`, `Tamaño`, `Estado` y `Texto`. Son **30 variantes** (2 × 3 × 5), cada una con su historia.
+
+### Jerarquía
+
+| Valor | Cuándo |
+|---|---|
+| Primario | La acción principal de la pantalla. Solo una por vista. |
+| Secundario | Acción alternativa, junto a un primario. Borde y texto en azul sobre blanco. |
+
+### Tamaño
+
+| Valor | Alto | Texto |
+|---|---|---|
+| Pequeño | 44 px | 16 px · SemiBold |
+| Medio | 48 px | 18 px · Bold |
+| Grande | 56 px | 20 px · Bold |
+
+Los tres cumplen el objetivo mínimo de 44 px (2.5.8).
+
+## Estados
+
+| Estado (Figma) | Cómo se consigue | Cómo se distingue sin depender del color |
+|---|---|---|
+| Reposo | Por defecto | — |
+| Hover | `:hover` real | Cambia el relleno (`--button-primary-bg-hover`, `--button-secondary-bg-hover`) |
+| Foco | `:focus-visible` real | Anillo oscuro con halo blanco |
+| Deshabilitado | `Estado="Deshabilitado"` → `aria-disabled="true"` | Gris, borde y cursor `not-allowed` |
+| Cargando | `Estado="Cargando"` → `aria-disabled="true"` y `aria-busy="true"` | Spinner y texto «Cargando…» |
+
+Hover y Foco no son props: los da el navegador. Las historias los comprueban con `play` (ratón y teclado reales).
+
+## Medidas y tokens
+
+<TablaMedidas
+  filas={[
+    { propiedad: 'Fondo primario', figma: 'button-primary-bg', css: '--button-primary-bg' },
+    { propiedad: 'Fondo primario en hover', figma: 'button-primary-bg-hover', css: '--button-primary-bg-hover' },
+    { propiedad: 'Texto primario', figma: 'button-primary-text', css: '--button-primary-text' },
+    { propiedad: 'Fondo secundario', figma: 'button-secondary-bg', css: '--button-secondary-bg' },
+    { propiedad: 'Fondo secundario en hover', figma: 'button-secondary-bg-hover', css: '--button-secondary-bg-hover' },
+    { propiedad: 'Borde secundario', figma: 'button-secondary-border', css: '--button-secondary-border' },
+    { propiedad: 'Texto secundario', figma: 'button-secondary-text', css: '--button-secondary-text' },
+    { propiedad: 'Borde deshabilitado', figma: 'field-border', css: '--field-border' },
+    { propiedad: 'Fondo deshabilitado', figma: 'field-disabled-bg', css: '--field-disabled-bg' },
+    { propiedad: 'Texto deshabilitado', figma: 'field-disabled-text', css: '--field-disabled-text' },
+    { propiedad: 'Anillo de foco', figma: 'focus-ring', css: '--focus-ring' },
+    { propiedad: 'Halo de foco', figma: 'focus-halo', css: '--focus-halo' },
+    { propiedad: 'Grosor del anillo', figma: 'focus-ring-width', css: '--focus-ring-width' },
+    { propiedad: 'Grosor del halo', figma: 'focus-halo-width', css: '--focus-halo-width' },
+    { propiedad: 'Radio', figma: 'radius-sm', css: '--radius-sm' },
+    { propiedad: 'Borde', figma: 'border-width', css: '--border-width' },
+    { propiedad: 'Separación entre spinner y texto', figma: 'space/2', css: '--space-2' },
+    { propiedad: 'Alto Pequeño', figma: 'button-height-small', css: '--button-height-small' },
+    { propiedad: 'Alto Medio', figma: 'button-height-medium', css: '--button-height-medium' },
+    { propiedad: 'Alto Grande', figma: 'button-height-large', css: '--button-height-large' },
+    { propiedad: 'Relleno lateral Pequeño', figma: 'button-padding-x-small', css: '--button-padding-x-small' },
+    { propiedad: 'Relleno lateral Medio', figma: 'button-padding-x-medium', css: '--button-padding-x-medium' },
+    { propiedad: 'Relleno lateral Grande', figma: 'button-padding-x-large', css: '--button-padding-x-large' },
+    { propiedad: 'Ancho mínimo', figma: 'button-min-width', css: '--button-min-width' },
+    { propiedad: 'Texto Pequeño', figma: 'button-font-size-small', css: '--button-font-size-small' },
+    { propiedad: 'Texto Medio', figma: 'button-font-size-medium', css: '--button-font-size-medium' },
+    { propiedad: 'Texto Grande', figma: 'button-font-size-large', css: '--button-font-size-large' },
+    { propiedad: 'Tamaño del spinner', figma: 'button-icon-size', css: '--button-icon-size' },
+  ]}
+/>
+
+**Pendientes con diseño:** estos tokens se han copiado con el nombre de Figma (o derivado de sus medidas) y aún no pertenecen a las colecciones Paleta, Roles y Medidas de Arte Norte. La fuente Lato de Figma no está cargada en Storybook (el resto del sistema usa Inter): el botón hereda la fuente. El foco de Figma (2 px + halo 2 px) difiere del `--focus-width` de Arte Norte.
+
+## Contraste
+
+Calculado con el script de contraste del sistema (WCAG 2.2):
+
+| Pareja | Ratio | Criterio |
+|---|---|---|
+| Primario · `--button-primary-text` sobre `--button-primary-bg` | 6,67:1 ✓ AA | 1.4.3 (mín. 4,5:1) |
+| Primario en hover · `--button-primary-text` sobre `--button-primary-bg-hover` | 8,80:1 ✓ AA | 1.4.3 (mín. 4,5:1) |
+| Secundario · `--button-secondary-text` sobre `--button-secondary-bg` | 6,67:1 ✓ AA | 1.4.3 (mín. 4,5:1) |
+| Secundario en hover · `--button-secondary-text` sobre `--button-secondary-bg-hover` | 5,85:1 ✓ AA | 1.4.3 (mín. 4,5:1) |
+| Deshabilitado · `--field-disabled-text` sobre `--field-disabled-bg` | 5,31:1 ✓ AA | 1.4.3 (exento, pero cumple) |
+| Borde secundario · `--button-secondary-border` sobre `--button-secondary-bg` | 6,67:1 ✓ AA | 1.4.11 (mín. 3:1) |
+| Borde deshabilitado · `--field-border` sobre `--color-background-page` | 4,54:1 ✓ AA | 1.4.11 (exento, pero cumple) |
+| Anillo de foco · `--focus-ring` sobre `--focus-halo` | 18,88:1 ✓ AA | 1.4.11 (mín. 3:1) |
+| Spinner · mismas parejas que el texto de cada jerarquía | 6,67:1 ✓ AA | 1.4.11 (mín. 3:1) |
+
+## Uso
+
+### Haz
+- Pon un solo botón Primario por pantalla y usa Secundario para la alternativa.
+- Escribe el texto como una acción («Buscar hoteles»): es el nombre accesible y debe coincidir con lo que se ve (2.5.3).
+- En una acción larga usa Cargando: el botón sigue enfocable y no se puede lanzar dos veces.
+
+### No hagas
+- No deshabilites el botón sin explicar por qué: el estado no debe depender solo del color (1.4.1).
+- No uses un botón para navegar a otra página: usa un enlace.
+- No quites el anillo de foco (2.4.7).
+
+## Accesibilidad
+
+- **Patrón APG:** [Button](https://www.w3.org/WAI/ARIA/apg/patterns/button/) (consultado el 16/12/2026).
+- **Elemento y ARIA:** `<button type="button">` nativo. Deshabilitado y Cargando: `aria-disabled="true"` (como indica la APG), de modo que el botón sigue en el orden de tabulación y no ejecuta la acción. Cargando añade `aria-busy="true"` y una región `role="status"` que anuncia «Cargando…» (4.1.3).
+- **Nombre accesible:** el texto visible. Sin `aria-label` (2.5.3).
+- **Foco:** al activarlo el foco se queda en el botón. Es un único tab stop y no hay trampas (2.1.2).
+
+| Tecla | Acción |
+|---|---|
+| Tab / Mayús+Tab | Entra y sale del botón |
+| Intro | Activa el botón |
+| Espacio | Activa el botón |
+| Intro / Espacio en Deshabilitado o Cargando | No hace nada; el foco se queda |
+
+**Criterios WCAG 2.2 AA:** 1.4.1, 1.4.3, 1.4.11, 2.1.1, 2.1.2, 2.4.7, 2.4.11, 2.5.3, 2.5.8 (alto mínimo de 44 px), 4.1.2, 4.1.3.
+
+**Límites:** axe y las pruebas de teclado no sustituyen una revisión con lector de pantalla (VoiceOver, NVDA), con zoom al 400 % ni en modo de alto contraste. El spinner gira salvo con «reducir movimiento».
+
+## API
+
+<Controls of={Stories.PrimarioPequenoReposo} />
