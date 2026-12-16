@@ -114,6 +114,7 @@
   --button-font-size-medium: 1.125rem; /* 18 px */
   --button-font-size-large: 1.25rem; /* 20 px */
   --button-icon-size: 20px;
+  --font-family-button: Lato, system-ui, sans-serif; /* Lato en Figma */
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
 }
