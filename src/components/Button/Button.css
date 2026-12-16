@@ -1,7 +1,7 @@
 /*
  * Botón (Figma: Button · página «Botón»).
  * Solo tokens. Excepciones pendientes, anotadas para decidir con diseño:
- *  - Familia (Lato en Figma): se hereda, igual que en Calendar y Fundamentos.css.
+ *  - Lato no tiene peso 600 (SemiBold): el navegador usa 700 en Pequeño.
  *  - Anillo de foco: Figma usa 2 px oscuro + 2 px blanco (tokens --focus-ring / --focus-halo),
  *    no el --focus-width / --color-focus de Arte Norte.
  */
@@ -16,7 +16,7 @@
   margin: 0;
   border: 0;
   border-radius: var(--radius-sm);
-  font-family: inherit;
+  font-family: var(--font-family-button);
   line-height: normal;
   white-space: nowrap;
   cursor: pointer;
