@@ -1,0 +1,74 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import {
+  Paleta,
+  Roles,
+  Tipografia,
+  Espacio,
+  Radios,
+  Foco,
+  ObjetivoMinimo,
+  OtrasMedidas,
+  MapaNombres,
+} from './Fundamentos'
+
+<Meta title="Fundamentos" />
+
+# Fundamentos
+
+Arte Norte · Sistema de diseño. Esta página refleja la página **Fundamentos** del archivo de Figma, que es la fuente de verdad. Los valores que ves aquí se leen de las variables CSS del código (`src/tokens/tokens.css`), no están copiados a mano.
+
+## Cómo se traducen los nombres
+
+Los tokens tienen en el código el mismo nombre que en Figma. La barra se cambia por un guion y se añaden dos guiones delante. En CSS se usa con `var()`: `var(--color-action)`.
+
+<MapaNombres />
+
+Tres colecciones de variables:
+
+- **Paleta**: los colores en bruto. Solo los usan los roles.
+- **Roles**: lo que significa cada color (acción, texto, error…). Los componentes usan siempre un rol, nunca un color de la paleta: la paleta puede cambiar, el rol no.
+- **Medidas**: espacios, radios, foco, tamaños de texto y demás.
+
+## Color
+
+### Paleta
+
+Once colores. Son la base de los roles.
+
+<Paleta />
+
+### Roles
+
+Los componentes usan siempre un rol, nunca un color de la paleta. Cada rol apunta a un color de Paleta y llega al código como variable CSS. Cada rol indica el contraste que cumple; si cambias un color, comprueba que el contraste sigue cumpliendo.
+
+<Roles />
+
+## Tipografía
+
+Una sola familia, **Inter**, y siete estilos de texto. Usa siempre el estilo; no cambies tamaño ni peso a mano.
+
+<Tipografia />
+
+## Espacio y forma
+
+Los espacios salen de una escala corta con base de 4 px. Radios, foco y tamaño mínimo son variables de Medidas.
+
+### Espacio
+
+<Espacio />
+
+### Radio
+
+<Radios />
+
+### Foco
+
+<Foco />
+
+### Objetivo mínimo
+
+<ObjetivoMinimo />
+
+### Otras medidas
+
+<OtrasMedidas />

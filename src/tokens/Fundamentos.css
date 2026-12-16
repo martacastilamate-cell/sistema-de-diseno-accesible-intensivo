@@ -1,0 +1,172 @@
+/*
+ * Estilos de la página de documentación de fundamentos.
+ * Todo sale de tokens (src/tokens/tokens.css).
+ * Excepción pendiente: pesos e interlineados de los estilos de texto. En Figma son
+ * propiedades del estilo de texto, no variables, así que aún no existe token.
+ */
+
+.fund,
+.fund * {
+  box-sizing: border-box;
+}
+
+.fund,
+.sbdocs .fund,
+.sbdocs .fund :is(p, span, td, th, h3, code) {
+  font-family: Inter, system-ui, sans-serif;
+  color: var(--color-text-primary);
+  font-size: var(--font-size-body);
+  line-height: 1.5;
+}
+
+.fund h3 {
+  font-size: var(--font-size-heading-2);
+  margin: var(--space-6) 0 var(--space-3);
+}
+
+.fund p {
+  margin: 0 0 var(--space-3);
+  color: var(--color-text-secondary);
+}
+
+.fund code {
+  font-size: var(--font-size-small);
+  background: var(--color-background-card);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-control);
+  color: var(--color-text-primary);
+}
+
+.fund-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(calc(var(--space-8) * 2.5), 1fr));
+  gap: var(--space-4);
+}
+
+.fund-card {
+  border: var(--border-width) solid var(--color-background-card);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background: var(--color-background-page);
+}
+
+.fund-swatch {
+  height: calc(var(--space-8) - var(--space-2));
+  border-bottom: var(--border-width) solid var(--color-background-card);
+}
+
+.fund-card-body {
+  padding: var(--space-3);
+  display: grid;
+  gap: var(--space-1);
+}
+
+.fund-name {
+  font-weight: 600;
+  font-size: var(--font-size-small);
+  color: var(--color-text-primary);
+  word-break: break-word;
+}
+
+.fund-meta {
+  font-size: var(--font-size-small);
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+.fund-contrast {
+  font-size: var(--font-size-small);
+  color: var(--color-text-secondary);
+  margin: 0;
+  padding-top: var(--space-1);
+  border-top: var(--border-width) solid var(--color-background-card);
+}
+
+.fund-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-small);
+}
+
+.fund-table th,
+.fund-table td {
+  text-align: left;
+  padding: var(--space-2) var(--space-3);
+  border-bottom: var(--border-width) solid var(--color-background-card);
+  vertical-align: top;
+}
+
+.fund-table th {
+  color: var(--color-text-secondary);
+  font-weight: 600;
+}
+
+.fund-type {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-4) 0;
+  border-bottom: var(--border-width) solid var(--color-background-card);
+}
+
+.fund-type-sample {
+  margin: 0;
+  color: var(--color-text-primary);
+}
+
+.fund p.fund-type-sample.fund-w-bold { font-weight: 700; }
+.fund p.fund-type-sample.fund-w-semibold { font-weight: 600; }
+.fund p.fund-type-sample.fund-w-regular { font-weight: 400; }
+.fund p.fund-type-sample.fund-lh-titulo { line-height: 1.2; }
+.fund p.fund-type-sample.fund-lh-cuerpo { line-height: 1.5; }
+.fund p.fund-type-sample.fund-lh-portada { line-height: 1.1; letter-spacing: -0.02em; }
+.fund p.fund-type-sample.fund-underline { text-decoration: underline; color: var(--color-brand); }
+
+.fund-space-row {
+  display: grid;
+  grid-template-columns: calc(var(--space-8) * 2) 1fr;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-1) 0;
+}
+
+.fund-space-bar {
+  height: var(--space-3);
+  background: var(--color-brand);
+  border-radius: var(--radius-control);
+}
+
+.fund-shapes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.fund-shape {
+  width: calc(var(--space-8) * 2);
+  height: calc(var(--space-8) * 1.2);
+  background: var(--color-background-card);
+  border: var(--border-width) solid var(--color-border);
+}
+
+.fund-focus-demo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--target-min);
+  min-height: var(--target-min);
+  padding: 0 var(--space-4);
+  background: var(--color-action);
+  color: var(--color-on-action);
+  border-radius: var(--radius-control);
+  font-weight: 600;
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+.fund-target-demo {
+  width: var(--target-min);
+  height: var(--target-min);
+  border: var(--border-width) dashed var(--color-brand);
+  border-radius: var(--radius-control);
+  background: var(--color-background-card);
+}
