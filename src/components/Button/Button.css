@@ -1,0 +1,110 @@
+/*
+ * Botón (Figma: Button · página «Botón»).
+ * Solo tokens. Excepciones pendientes, anotadas para decidir con diseño:
+ *  - Familia (Lato en Figma): se hereda, igual que en Calendar y Fundamentos.css.
+ *  - Anillo de foco: Figma usa 2 px oscuro + 2 px blanco (tokens --focus-ring / --focus-halo),
+ *    no el --focus-width / --color-focus de Arte Norte.
+ */
+
+.button {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-inline-size: var(--button-min-width);
+  margin: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  line-height: normal;
+  white-space: nowrap;
+  cursor: pointer;
+  /* En modo de alto contraste el box-shadow desaparece; este contorno transparente lo sustituye. */
+  outline: var(--focus-ring-width) solid transparent;
+  outline-offset: var(--focus-halo-width);
+}
+
+/* ── Tamaño ───────────────────────────────────────────────────────── */
+.button[data-tamano='Pequeño'] {
+  block-size: var(--button-height-small);
+  padding-inline: var(--button-padding-x-small);
+  font-size: var(--button-font-size-small);
+  font-weight: var(--font-weight-semibold);
+}
+.button[data-tamano='Medio'] {
+  block-size: var(--button-height-medium);
+  padding-inline: var(--button-padding-x-medium);
+  font-size: var(--button-font-size-medium);
+  font-weight: var(--font-weight-bold);
+}
+.button[data-tamano='Grande'] {
+  block-size: var(--button-height-large);
+  padding-inline: var(--button-padding-x-large);
+  font-size: var(--button-font-size-large);
+  font-weight: var(--font-weight-bold);
+}
+
+/* ── Jerarquía · Reposo ───────────────────────────────────────────── */
+.button[data-jerarquia='Primario'] {
+  background: var(--button-primary-bg);
+  color: var(--button-primary-text);
+}
+.button[data-jerarquia='Secundario'] {
+  background: var(--button-secondary-bg);
+  color: var(--button-secondary-text);
+  border: var(--border-width) solid var(--button-secondary-border);
+}
+
+/* ── Hover (solo si el botón está activo) ─────────────────────────── */
+.button[data-jerarquia='Primario']:hover:not([aria-disabled='true']) {
+  background: var(--button-primary-bg-hover);
+}
+.button[data-jerarquia='Secundario']:hover:not([aria-disabled='true']) {
+  background: var(--button-secondary-bg-hover);
+}
+
+/* ── Foco: anillo oscuro + separación blanca, válido sobre fondo claro y oscuro ── */
+.button:focus-visible {
+  box-shadow:
+    0 0 0 var(--focus-halo-width) var(--focus-halo),
+    0 0 0 calc(var(--focus-halo-width) + var(--focus-ring-width)) var(--focus-ring);
+}
+
+/* ── Deshabilitado: mismo aspecto en las dos jerarquías ───────────── */
+.button[data-estado='Deshabilitado'] {
+  background: var(--field-disabled-bg);
+  color: var(--field-disabled-text);
+  border: var(--border-width) solid var(--field-border);
+  cursor: not-allowed;
+}
+
+/* ── Cargando: conserva el color de la jerarquía; spinner + texto ─── */
+.button[data-estado='Cargando'] {
+  cursor: progress;
+}
+.button__indicador {
+  inline-size: var(--button-icon-size);
+  block-size: var(--button-icon-size);
+  flex-shrink: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .button__indicador {
+    animation: button-girar 1s linear infinite;
+  }
+}
+@keyframes button-girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Solo para lectores de pantalla. */
+.button__anuncio {
+  position: absolute;
+  inline-size: var(--border-width);
+  block-size: var(--border-width);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
