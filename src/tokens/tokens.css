@@ -117,3 +117,24 @@
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
 }
+
+:root {
+  /* ── Search/Field (Figma · archivo «Claque Tours – Calendario accesible», página «Buscador») ──
+   * Los de nombre «search-*» y «field-*» o «button-disabled-bg» se copian de las variables de Figma
+   * con el mismo nombre. Los marcados «derivado» salen de las medidas del componente (Figma no
+   * tiene variable): pendiente decidir su sitio en Paleta/Roles/Medidas de Arte Norte. */
+  --search-label: #ffffff;
+  --search-panel-bg: #4a4a4a;
+  --field-bg: #ffffff;
+  --field-text: #1a1a1a;
+  --field-placeholder: #6b6b6b;
+  --field-border-hover: #1a1a1a;
+  --field-error-border: #b3261e;
+  --field-error-bg: #fdecea;
+  --field-error-text: #8c1d18;
+  --button-disabled-bg: #767676;
+
+  --field-border-width: 1px; /* derivado: borde en Reposo, Hover, Con valor y Deshabilitado */
+  --field-font-size: 1.125rem; /* derivado: 18 px, texto del campo */
+  --field-error-padding-x: 0.75rem; /* derivado: 12 px, relleno lateral del mensaje de error */
+}
