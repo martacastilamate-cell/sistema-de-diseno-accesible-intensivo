@@ -60,4 +60,24 @@
   --font-size-heading-2: 1.5rem; /* 24 px */
   --font-size-heading-1: 2.25rem; /* 36 px */
   --font-size-display: 4.5rem; /* 72 px */
+
+  /* ── Calendario (Figma · archivo «Claque Tours – Calendario accesible») ──
+   * Tokens copiados con el mismo nombre que en Figma. Aún no pertenecen a las
+   * colecciones Paleta/Roles/Medidas de Arte Norte: pendiente decidir su sitio. */
+  --calendar-surface: #ffffff;
+  --calendar-text-default: #1a1a1a;
+  --calendar-text-muted: #595959;
+  --calendar-text-outside: #6b6b6b;
+  --calendar-text-disabled: #767676;
+  --calendar-text-on-selected: #ffffff;
+  --calendar-border-control: #767676;
+  --calendar-day-selected-bg: #0b5cad;
+  --calendar-day-hover-bg: #e8f1fb;
+  --calendar-day-range-bg: #d6e6f7;
+  --calendar-day-outside-bg: #f5f5f5;
+  --calendar-focus-ring: #111111;
+  --calendar-today-ring: #0b5cad;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --size-day: 44px;
 }

@@ -1,0 +1,116 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as Month from './Calendar.stories';
+import * as Day from './CalendarDay.stories';
+import * as Nav from './CalendarNavButton.stories';
+
+<Meta title="Componentes/Calendar/Documentación" />
+
+# Calendar
+
+Calendario mensual para elegir un **rango de fechas** (entrada y salida), con teclado y lector de pantalla.
+Se compone de tres partes de Figma: `Calendar/Month`, `Calendar/Day` y `Calendar/NavButton`.
+
+**Cuándo usarlo:** para elegir entrada y salida de una reserva. **Cuándo no:** para una fecha suelta dentro de un formulario; para eso hará falta el Date picker completo (campo y botón), que aún no está diseñado.
+
+<Canvas of={Month.Rango} />
+
+## Anatomía
+
+1. Botón «Mes anterior» (`Calendar/NavButton`, Dirección = Previous).
+2. Título del mes, anunciado al cambiar (`aria-live="polite"`).
+3. Botón «Mes siguiente» (`Calendar/NavButton`, Dirección = Next).
+4. Cabecera de días de la semana (lun–dom), con `abbr` del nombre completo.
+5. Día (`Calendar/Day`), 6 semanas siempre visibles.
+
+## Variantes
+
+### Calendar/Day · propiedad `Estado`
+
+<Canvas of={Day.TodasLasVariantes} />
+
+| Estado | Cuándo | Cómo se distingue sin depender del color |
+|---|---|---|
+| Default | Día disponible del mes | — |
+| Hover | Puntero encima | Relleno `--calendar-day-hover-bg` |
+| Focus | Foco de teclado | Anillo de `--border-width` en `--calendar-focus-ring` |
+| Today | Hoy | Anillo `--calendar-today-ring` + negrita, `aria-current="date"` |
+| Selected | Entrada o salida | Relleno + negrita, `aria-selected="true"` |
+| Selected Focus | Entrada o salida con foco | Relleno + anillo oscuro |
+| In range | Entre la entrada y la salida | Relleno `--calendar-day-range-bg`, `aria-selected="true"` |
+| Outside month | Día de otro mes | Fondo gris; al pulsarlo cambia de mes, no elige |
+| Disabled | Fuera de `fechaMinima`/`fechaMaxima` | Tachado, `aria-disabled="true"` |
+
+### Calendar/NavButton · propiedades `Dirección` y `Estado`
+
+<Canvas of={Nav.TodasLasVariantes} />
+
+`Dirección`: Previous, Next. `Estado`: Default, Hover, Focus, Disabled. El deshabilitado usa `aria-disabled` para seguir siendo enfocable.
+
+## Medidas y tokens
+
+| Propiedad | Token (Figma) | Variable CSS |
+|---|---|---|
+| Tamaño de día y botón | `size-day` | `--size-day` |
+| Radio de día | `radius-sm` | `--radius-sm` |
+| Radio de botón y contenedor | `radius-md` | `--radius-md` |
+| Relleno del contenedor y huecos | `space/3`, `space/2` | `--space-3`, `--space-2` |
+| Altura de la cabecera de días | `space/5` | `--space-5` |
+| Superficie | `calendar-surface` | `--calendar-surface` |
+| Texto | `calendar-text-default`, `-muted`, `-outside`, `-disabled`, `-on-selected` | `--calendar-text-*` |
+| Borde de botones y contenedor | `calendar-border-control` | `--calendar-border-control` |
+| Seleccionado, rango, hover, fuera de mes | `calendar-day-*-bg` | `--calendar-day-*-bg` |
+| Foco y hoy | `calendar-focus-ring`, `calendar-today-ring` | `--calendar-focus-ring`, `--calendar-today-ring` |
+
+**Pendientes con diseño** (no hay variable en Figma): borde de 1 px (se obtiene como `--border-width / 2`), tamaño de 18 px del título (se usa `--font-size-body`), pesos de fuente y la fuente Lato (el resto del sistema usa Inter).
+
+## Contraste
+
+Los valores de Figma, calculados con los colores originales:
+
+| Pareja | Ratio | Criterio |
+|---|---|---|
+| Día normal | 17,40:1 | 1.4.3 ✓ |
+| Día seleccionado (blanco sobre `#0B5CAD`) | 6,67:1 | 1.4.3 ✓ |
+| Día en hover | 15,25:1 | 1.4.3 ✓ |
+| Día en rango | 13,69:1 | 1.4.3 ✓ |
+| Fuera de mes | 4,89:1 | 1.4.3 ✓ |
+| Cabecera lun–dom | 7,00:1 | 1.4.3 ✓ |
+| Borde de botones | 4,54:1 | 1.4.11 ✓ |
+| Anillo de foco | 18,88:1 | 1.4.11 ✓ |
+| Anillo de «hoy» | 6,67:1 | 1.4.11 ✓ |
+
+## Uso
+
+### Haz
+Muestra los días pasados como no disponibles: tachados y con `aria-disabled`. El estado nunca depende solo del color.
+
+### No hagas
+No uses un azul claro (`#0089EC`, 3,63:1) para la selección ni un gris `#999` (2,85:1) para la cabecera: no cumplen 1.4.3.
+
+## Accesibilidad
+
+- **Patrón APG:** [Date Picker Dialog](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/) (consultado el 16/12/2026), basado en [Grid](https://www.w3.org/WAI/ARIA/apg/patterns/grid/).
+- **Contenedor:** `role="group"` con nombre accesible. El `role="dialog"` con `aria-modal` solo corresponde cuando el calendario se muestra como popup, y lo pone quien lo abre.
+- **Cuadrícula:** `<table role="grid">` con `aria-labelledby` al título del mes; cabeceras `th` con `abbr`; un único tab stop (roving tabindex).
+- **Días:** nombre completo («miércoles, 9 de diciembre de 2026»), con «, entrada», «, salida» o «, dentro del rango». `aria-selected`, `aria-current="date"`, `aria-disabled`.
+- **Anuncios:** el título cambia con `aria-live="polite"`; al elegir, una región `role="status"` dice «Entrada: …» o «Salida: …».
+- **Foco:** los días no disponibles se pueden enfocar, pero no elegir. El foco no se pierde al cambiar de mes.
+
+| Tecla | Acción |
+|---|---|
+| Tab / Mayús+Tab | Mes anterior → mes siguiente → cuadrícula |
+| ← → | Día anterior / siguiente |
+| ↑ ↓ | Misma jornada de la semana anterior / siguiente |
+| Inicio / Fin | Primer (lunes) / último (domingo) día de la semana |
+| Re Pág / Av Pág | Mes anterior / siguiente |
+| Mayús+Re Pág / Av Pág | Año anterior / siguiente |
+| Intro / Espacio | Elige el día: primero la entrada, luego la salida |
+| Esc | Llama a `onCerrar` |
+
+**Criterios WCAG 2.2 AA:** 1.4.1, 1.4.3, 1.4.11, 2.1.1, 2.1.2, 2.4.3, 2.4.7, 2.5.3, 2.5.8 (objetivo de 44×44 px), 4.1.2, 4.1.3.
+
+**Límites:** axe y las pruebas de teclado no sustituyen una revisión con lector de pantalla (VoiceOver, NVDA) ni en móvil; la APG avisa de huecos de soporte en táctil. Si se elige una salida anterior a la entrada, esa fecha pasa a ser la nueva entrada.
+
+## API
+
+<Controls of={Month.Rango} />
